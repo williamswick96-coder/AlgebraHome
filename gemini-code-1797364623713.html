@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saint Peter the Rock Academy | Algebra 2 Course Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=ET+Book:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']], processEscapes: true },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <style>
+    :root {
+      --bg-color: #fffff8;
+      --text-color: #111111;
+      --muted-color: #6e6e64;
+      --border-color: #e5e5d0;
+      --accent-color: #990000;
+      --accent-soft: #f6eaea;
+      --accent-bg: #fdfdf5;
+      --verified-color: #2f5d50;
+      --verified-bg: #eef5f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'ET Book', Palatino, 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0; padding: 0;
+      line-height: 1.6; font-size: 1.1rem;
+      text-rendering: optimizeLegibility;
+    }
+    header {
+      border-bottom: 1px solid var(--border-color);
+      padding: 2.25rem 2rem 1.4rem;
+      max-width: 1440px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem;
+    }
+    .school-brand {
+      font-family: 'Inter', sans-serif; text-transform: uppercase;
+      font-size: 0.75rem; letter-spacing: 0.15em; color: var(--accent-color); font-weight: 600; margin-bottom: 0.25rem;
+    }
+    h1.site-title { font-size: 2.25rem; font-weight: 400; margin: 0; letter-spacing: -0.02em; }
+    .instructor-info { font-family: 'Inter', sans-serif; font-size: 0.85rem; color: var(--muted-color); }
+
+    .container {
+      max-width: 1440px; margin: 0 auto; padding: 2.5rem 2rem 5rem;
+      display: grid; grid-template-columns: 210px minmax(0, 1fr) 290px; gap: 3rem; align-items: start;
+    }
+    nav.side-nav {
+      position: sticky; top: 2rem; font-family: 'Inter', sans-serif;
+      border-right: 1px solid var(--border-color); padding-right: 1.25rem;
+    }
+    .side-nav-heading {
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--muted-color); font-weight: 600; margin: 0 0 0.85rem 0.75rem;
+    }
+    .side-nav-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+    .side-nav-btn {
+      width: 100%; display: flex; align-items: center; gap: 0.75rem;
+      background: transparent; border: none; border-left: 3px solid transparent;
+      padding: 0.7rem 0.85rem; font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 500;
+      color: var(--muted-color); cursor: pointer; text-align: left; transition: all 0.18s ease;
+    }
+    .side-nav-btn i { width: 1.15rem; text-align: center; font-size: 0.95rem; opacity: 0.8; }
+    .side-nav-btn:hover { color: var(--text-color); background-color: var(--accent-bg); border-left-color: var(--border-color); }
+    .side-nav-btn.active { color: var(--accent-color); background-color: var(--accent-bg); border-left-color: var(--accent-color); font-weight: 600; }
+    .side-nav-btn.active i { opacity: 1; color: var(--accent-color); }
+    .side-nav-meta {
+      margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border-color);
+      padding-left: 0.75rem; font-size: 0.78rem; color: var(--muted-color); line-height: 1.5;
+    }
+    .side-nav-meta strong { display: block; color: var(--text-color); font-weight: 600; margin-bottom: 0.2rem; }
+
+    @media (max-width: 1180px) {
+      .container { grid-template-columns: 195px minmax(0, 1fr); gap: 2.5rem; }
+      aside.right-margin { grid-column: 2; border-left: none; border-top: 2px solid var(--border-color); padding-left: 0; padding-top: 1.75rem; }
+    }
+    @media (max-width: 820px) {
+      header { padding: 1.5rem 1.25rem 1.15rem; }
+      .container { grid-template-columns: 1fr; gap: 2rem; padding: 1.5rem 1.25rem 4rem; }
+      nav.side-nav { position: static; border-right: none; border-bottom: 1px solid var(--border-color); padding: 0 0 0.75rem; }
+      .side-nav-heading, .side-nav-meta { display: none; }
+      .side-nav-list { flex-direction: row; flex-wrap: wrap; gap: 0.5rem; }
+      .side-nav-btn { width: auto; border-left: none; border-bottom: 2px solid transparent; padding: 0.55rem 0.9rem; }
+      .side-nav-btn.active { border-left-color: transparent; border-bottom-color: var(--accent-color); }
+      aside.right-margin { grid-column: 1; }
+    }
+
+    main { max-width: 780px; width: 100%; }
+    h2 { font-size: 1.5rem; font-weight: 400; margin: 2.25rem 0 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.3rem; }
+    .view-panel > h2:first-child { margin-top: 0; }
+    p { margin-bottom: 1.35rem; text-align: left; }
+    blockquote.tufte-quote {
+      margin: 0 0 1.5rem 1.25rem; padding-left: 1rem; border-left: 2px solid var(--accent-color);
+      font-style: italic; color: #333;
+    }
+
+    aside.right-margin {
+      font-family: 'Inter', sans-serif; font-size: 0.84rem; color: #333; line-height: 1.55;
+      padding-top: 0.25rem; border-left: 2px solid var(--border-color); padding-left: 1.25rem;
+    }
+    .margin-note { margin-bottom: 2.1rem; }
+    .margin-note strong { display: block; color: var(--accent-color); margin-bottom: 0.3rem; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .margin-note ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
+    .margin-note li { margin-bottom: 0.35rem; }
+
+    #section-progress { background: var(--accent-bg); border: 1px solid var(--border-color); padding: 1.25rem 1.35rem 1rem; margin: 1.5rem 0 2rem; font-family: 'Inter', sans-serif; }
+    .progress-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.75rem; margin-bottom: 0.85rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.65rem; }
+    .progress-title-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .progress-title { font-family: 'ET Book', Palatino, Georgia, serif; font-size: 1.15rem; font-weight: 700; margin: 0; }
+    .status-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--accent-color); background: var(--accent-soft); border: 1px solid #e3c8c8; padding: 0.15rem 0.55rem; }
+    .kpi-row { display: flex; flex-wrap: wrap; gap: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--muted-color); }
+    .kpi-row strong { color: var(--text-color); font-weight: 600; margin-left: 0.25rem; }
+    .kpi-row strong.accent { color: var(--accent-color); }
+    #cp-chart-container { width: 100%; min-height: 130px; }
+    .cp-seg { transition: opacity 0.14s ease; cursor: pointer; }
+    .cp-seg:hover { opacity: 0.82; }
+    .cp-milestone { cursor: pointer; }
+    .cp-milestone:hover { filter: drop-shadow(0 0 3px rgba(153,0,0,0.45)); }
+    .progress-legend { margin-top: 0.65rem; padding-top: 0.65rem; border-top: 1px solid var(--border-color); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.65rem; font-size: 0.72rem; color: var(--muted-color); }
+    .legend-items { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+    .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .legend-swatch { width: 10px; height: 10px; display: inline-block; }
+    .legend-diamond { width: 8px; height: 8px; transform: rotate(45deg); display: inline-block; }
+    #cp-tooltip {
+      position: fixed; z-index: 999; pointer-events: none; opacity: 0; transition: opacity 0.1s ease;
+      background: #fffff8; color: var(--text-color); border: 1px solid #c9c9b2; box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      padding: 0.75rem 0.9rem; width: 280px; max-width: 90vw; font-family: 'Inter', sans-serif; font-size: 0.78rem; line-height: 1.45; left: -9999px; top: -9999px;
+    }
+
+    .semester-controls { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 1.4rem; font-family: 'Inter', sans-serif; }
+    .semester-btn {
+      background: transparent; border: 1px solid var(--border-color); padding: 0.55rem 1.25rem;
+      font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: all 0.18s ease; color: var(--muted-color); font-family: 'Inter', sans-serif;
+    }
+    .semester-btn:hover { border-color: var(--accent-color); color: var(--text-color); }
+    .semester-btn.active { background: var(--accent-color); color: #fff; border-color: var(--accent-color); }
+
+    .week-block { margin-bottom: 1.4rem; border: 1px solid var(--border-color); padding: 1.15rem 1.4rem; background: var(--accent-bg); }
+    .week-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.45rem; font-family: 'Inter', sans-serif; }
+    .week-title { font-weight: 600; font-size: 0.93rem; color: var(--accent-color); }
+    .chapter-tag { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted-color); }
+    .schedule-list { list-style: none; padding: 0; margin: 0; font-family: 'Inter', sans-serif; font-size: 0.89rem; }
+
+    .class-row { display: grid; grid-template-columns: 105px minmax(0, 1fr) 150px; gap: 1rem; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px dotted var(--border-color); }
+    .class-row:last-child { border-bottom: none; padding-bottom: 0.1rem; }
+    .class-date { font-weight: 600; color: var(--text-color); white-space: nowrap; }
+    .class-topic, .day-content { color: #2b2b2b; }
+    .class-topic a, .day-content a { color: var(--text-color); text-decoration: underline; }
+    .class-topic a:hover, .day-content a:hover { color: var(--accent-color); }
+    .book-ref { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--muted-color); text-align: right; white-space: nowrap; }
+    @media (max-width: 680px) {
+      .class-row { grid-template-columns: 1fr; gap: 0.2rem; }
+      .book-ref { text-align: left; }
+    }
+
+    .day-label { font-weight: 600; color: var(--text-color); }
+    .checkpoint-highlight { color: var(--accent-color); font-weight: 600; }
+    .exam-highlight { font-weight: 600; color: var(--accent-color); }
+
+    .hw-summary-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 1.2rem; border: 1px solid var(--border-color); background: var(--accent-bg); font-family: 'Inter', sans-serif; font-size: 0.85rem; margin-bottom: 1.4rem; }
+    .hw-row { display: grid; grid-template-columns: 24px 145px 1fr; gap: 0.85rem; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px dotted var(--border-color); font-family: 'Inter', sans-serif; font-size: 0.88rem; }
+    .hw-row:last-child { border-bottom: none; }
+    .hw-row.done .day-content { text-decoration: line-through; color: var(--muted-color); }
+    .hw-checkbox { accent-color: var(--accent-color); cursor: pointer; transform: translateY(2px); }
+    .hw-checkbox.verified { accent-color: var(--verified-color); }
+    .hw-score-pill {
+      display: inline-block; margin-left: 0.5rem; padding: 0.1rem 0.45rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600;
+      color: var(--verified-color); background: var(--verified-bg); border: 1px solid #c9ddd5;
+      text-decoration: none !important;
+    }
+    .hw-sync-link {
+      background: none; border: none; padding: 0; font-family: 'Inter', sans-serif; font-size: 0.8rem;
+      color: var(--accent-color); text-decoration: underline; cursor: pointer;
+    }
+    @media (max-width: 600px) {
+      .hw-row { grid-template-columns: 24px 1fr; }
+      .hw-row .day-content { grid-column: 2; }
+    }
+
+    .lookup-card { border: 1px solid var(--border-color); background: var(--accent-bg); padding: 1.35rem 1.5rem; margin: 1.25rem 0 2rem; font-family: 'Inter', sans-serif; }
+    .lookup-label { display: block; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-color); font-weight: 600; margin-bottom: 0.55rem; }
+    .lookup-form { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+    .lookup-input { flex: 1 1 220px; padding: 0.6rem 0.85rem; font-family: 'JetBrains Mono', monospace; font-size: 0.92rem; letter-spacing: 0.04em; border: 1px solid #cfcfb8; background: #fff; color: var(--text-color); }
+    .lookup-input:focus { outline: none; border-color: var(--accent-color); }
+    .lookup-btn { background: var(--accent-color); color: #fff; border: 1px solid var(--accent-color); padding: 0.6rem 1.25rem; font-family: 'Inter', sans-serif; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .lookup-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .lookup-btn-secondary { background: transparent; color: var(--muted-color); border: 1px solid var(--border-color); padding: 0.6rem 1rem; font-family: 'Inter', sans-serif; font-size: 0.82rem; cursor: pointer; }
+    .lookup-btn-secondary:hover { border-color: var(--text-color); color: var(--text-color); }
+    .lookup-message { margin-top: 0.75rem; font-size: 0.82rem; color: var(--muted-color); }
+    .lookup-message.error { color: var(--accent-color); font-weight: 500; }
+
+    .student-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.75rem; padding-bottom: 0.75rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-color); font-family: 'Inter', sans-serif; }
+    .student-banner-name { font-family: 'ET Book', Palatino, Georgia, serif; font-size: 1.45rem; }
+    .student-banner-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--muted-color); }
+
+    .tufte-stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 1.25rem 0 2rem; font-family: 'Inter', sans-serif; }
+    .tufte-stat-card { border-top: 2px solid var(--text-color); border-bottom: 1px solid var(--border-color); padding: 0.85rem 0.25rem; }
+    .tufte-stat-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted-color); margin-bottom: 0.35rem; }
+    .tufte-stat-value { font-family: 'JetBrains Mono', monospace; font-size: 1.55rem; font-weight: 500; }
+    .tufte-stat-value.accent { color: var(--accent-color); }
+    .tufte-stat-sub { font-size: 0.75rem; color: var(--muted-color); margin-top: 0.2rem; }
+
+    .tufte-table { width: 100%; border-collapse: collapse; font-family: 'Inter', sans-serif; font-size: 0.86rem; margin-bottom: 2rem; }
+    .tufte-table th { text-align: left; font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted-color); border-top: 2px solid var(--text-color); border-bottom: 1px solid var(--text-color); padding: 0.65rem 0.5rem; font-weight: 600; }
+    .tufte-table td { padding: 0.65rem 0.5rem; border-bottom: 1px solid var(--border-color); vertical-align: middle; }
+    .tufte-table tr:last-child td { border-bottom: 2px solid var(--text-color); }
+    .score-val { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 500; }
+    .score-empty { color: #a8a89a; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; }
+    .spark-bar-wrap { width: 96px; height: 6px; background: #ececd9; display: inline-block; vertical-align: middle; }
+    .spark-bar-fill { height: 100%; background: var(--accent-color); transition: width 0.25s ease; }
+
+    .hidden { display: none !important; }
+    footer { border-top: 1px solid var(--border-color); text-align: center; padding: 2rem; font-family: 'Inter', sans-serif; font-size: 0.8rem; color: var(--muted-color); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="school-brand">Saint Peter the Rock Academy</div>
+    <h1 class="site-title">Algebra 2 Course Portal</h1>
+  </div>
+  <div class="instructor-info">Instructor: Dr. William A. Swick &bull; Ph.D. Physical Oceanography</div>
+</header>
+
+<div class="container">
+  <!-- Left Side Navigation -->
+  <nav class="side-nav" aria-label="Course Sections">
+    <div class="side-nav-heading">Algebra 2</div>
+    <ul class="side-nav-list">
+      <li><button type="button" class="side-nav-btn active" id="nav-home" onclick="switchView('home')"><i class="fa-solid fa-house"></i><span>Course Home</span></button></li>
+      <li><button type="button" class="side-nav-btn" id="nav-homework" onclick="switchView('homework')"><i class="fa-solid fa-pen-to-square"></i><span>Homework</span></button></li>
+      <li><button type="button" class="side-nav-btn" id="nav-performance" onclick="switchView('performance')"><i class="fa-solid fa-chart-simple"></i><span>Performance</span></button></li>
+    </ul>
+    <div class="side-nav-meta">
+      <strong>2026–2027 Term</strong>
+      Chapters 1–14<br>
+      <em>Holt Algebra 2</em>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <!-- VIEW 1: COURSE HOME -->
+    <div id="view-home" class="view-panel">
+      <h2>Course Overview</h2>
+      <p>
+        Welcome to Algebra 2 at Saint Peter the Rock Academy. This portal outlines our complete academic year schedule covering Chapters 1 through 14 of <em>Holt Algebra 2</em>. Doing a little math every day—even just 10–30 minutes—builds consistency, sharpens problem-solving habits, and prevents burnout better than cramming. Commit to a steady routine, and never get discouraged: learning takes time and effort, and insight often arrives after patient work.
+      </p>
+      <blockquote class="tufte-quote">
+        Pope Saint John Paul II urged us not to lose heart: &ldquo;Never, ever give up on hope, never doubt, never tire, and never become discouraged. Be not afraid.&rdquo;
+      </blockquote>
+
+      <section id="section-progress">
+        <div class="progress-header">
+          <div class="progress-title-group">
+            <h3 class="progress-title">Course Pacing &amp; Progress</h3>
+            <span id="cp-status-pill" class="status-pill">Loading...</span>
+          </div>
+          <div class="kpi-row">
+            <span>Progress<strong id="cp-kpi-pct" class="accent">—</strong></span>
+            <span>Chapters<strong id="cp-kpi-ch">—</strong></span>
+            <span>Next<strong id="cp-kpi-next">—</strong></span>
+          </div>
+        </div>
+        <div id="cp-chart-container"></div>
+        <div class="progress-legend">
+          <div class="legend-items">
+            <span class="legend-item"><span class="legend-swatch" style="background:#2f5d50;"></span>Completed</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#990000;"></span>In Progress</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#e9e8d8;border:1px solid #c9c8b4;"></span>Upcoming</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#efe8dc;border:1px solid #c5b49b;"></span>Break</span>
+            <span class="legend-item"><span class="legend-diamond" style="background:#990000;"></span>In-Class Test</span>
+            <span class="legend-item"><span class="legend-diamond" style="background:#111111;"></span>Final Exam</span>
+          </div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;">Hover segments or diamonds for details</span>
+        </div>
+      </section>
+
+      <h2>Class Schedule (Tuesday &amp; Thursday)</h2>
+      <div class="semester-controls">
+        <button type="button" onclick="switchSemester('fall')" id="btn-fall" class="semester-btn active">Fall Semester 2026</button>
+        <button type="button" onclick="switchSemester('spring')" id="btn-spring" class="semester-btn">Spring Semester 2027</button>
+      </div>
+      <div id="class-schedule-container"></div>
+    </div>
+
+    <!-- VIEW 2: HOMEWORK -->
+    <div id="view-homework" class="view-panel hidden">
+      <h2>Homework &amp; Checkpoints</h2>
+      <p>
+        Focused daily problem sets are scheduled for Mondays, Wednesdays, Fridays, and Saturdays, with Chapter Checkpoints due on Mondays following chapter completion. Sign in on the <strong>Performance</strong> tab to automatically check off assignments recorded in the Master Gradebook.
+      </p>
+      <div class="hw-summary-bar">
+        <span>Completed: <strong id="hw-done-count" style="color:var(--accent-color);font-family:'JetBrains Mono',monospace;">0 / 0</strong></span>
+        <span id="hw-sync-status" style="color:var(--muted-color);font-size:0.8rem;">
+          Local checklist &bull; <button type="button" class="hw-sync-link" onclick="switchView('performance')">Sign in with Private ID# to sync Gradebook</button>
+        </span>
+      </div>
+      <div class="semester-controls">
+        <button type="button" onclick="filterHomework('fall')" id="hw-btn-fall" class="semester-btn active">Fall 2026</button>
+        <button type="button" onclick="filterHomework('spring')" id="hw-btn-spring" class="semester-btn">Spring 2027</button>
+        <button type="button" onclick="filterHomework('checkpoints')" id="hw-btn-checkpoints" class="semester-btn">Checkpoints Only</button>
+      </div>
+      <div id="homework-list-container"></div>
+    </div>
+
+    <!-- VIEW 3: PERFORMANCE -->
+    <div id="view-performance" class="view-panel hidden">
+      <h2>Private Student Performance</h2>
+      <p>
+        Enter your assigned Private Student ID# to retrieve your official Algebra 2 record from the Master Gradebook. Completed assignments will also be checked off automatically on the <strong>Homework</strong> tab.
+      </p>
+
+      <div class="lookup-card">
+        <label for="student-id-input" class="lookup-label">Private Gradebook Access</label>
+        <form class="lookup-form" onsubmit="event.preventDefault(); lookupStudentRecord();">
+          <input type="password" id="student-id-input" class="lookup-input" placeholder="Enter Private ID# (e.g., ALG2-4V7K)" autocomplete="off" spellcheck="false" required>
+          <button type="submit" id="lookup-submit-btn" class="lookup-btn"><i class="fa-solid fa-lock-open" style="margin-right:0.4rem;"></i>View My Record</button>
+          <button type="button" id="lookup-clear-btn" class="lookup-btn-secondary hidden" onclick="clearStudentRecord()">Sign Out</button>
+        </form>
+        <div id="lookup-status" class="lookup-message">Connected to Master Gradebook. Enter your Private ID# above.</div>
+      </div>
+
+      <div id="student-record-section" class="hidden">
+        <div class="student-banner">
+          <div class="student-banner-name" id="student-display-name">—</div>
+          <div class="student-banner-meta" id="student-record-meta">—</div>
+        </div>
+        <div class="tufte-stat-grid">
+          <div class="tufte-stat-card">
+            <div class="tufte-stat-label">Course Pacing</div>
+            <div class="tufte-stat-value accent" id="perf-pacing">—</div>
+            <div class="tufte-stat-sub" id="perf-chapters">—</div>
+          </div>
+          <div class="tufte-stat-card">
+            <div class="tufte-stat-label">Recorded Entries</div>
+            <div class="tufte-stat-value" id="perf-recorded-count">—</div>
+            <div class="tufte-stat-sub">from Master Gradebook</div>
+          </div>
+          <div class="tufte-stat-card">
+            <div class="tufte-stat-label">Computed Average</div>
+            <div class="tufte-stat-value" id="perf-overall-avg">—</div>
+            <div class="tufte-stat-sub">across scored items</div>
+          </div>
+          <div class="tufte-stat-card">
+            <div class="tufte-stat-label">Homework Checked</div>
+            <div class="tufte-stat-value" id="perf-hw-pct">0%</div>
+            <div class="tufte-stat-sub" id="perf-hw-sub">0 of 0 completed</div>
+          </div>
+        </div>
+
+        <h2>Master Gradebook Record</h2>
+        <table class="tufte-table">
+          <thead>
+            <tr>
+              <th>Assignment / Metric</th>
+              <th style="text-align:right;">Score / Status</th>
+              <th>Visual</th>
+            </tr>
+          </thead>
+          <tbody id="perf-gradebook-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Right Margin Notes -->
+  <aside class="right-margin">
+    <div class="margin-note">
+      <strong>Academic Pacing</strong>
+      Review chapters (Chapters 1–4) are scheduled for one week each. Core advanced chapters (Chapters 5–14) are allocated two weeks each to ensure thorough concept mastery.
+    </div>
+    <div class="margin-note">
+      <strong>Textbook Reference</strong>
+      All problem sets and exercise numbers correspond directly to <em>Holt Algebra 2</em> (Holt, Rinehart &amp; Winston). Students must bring their textbook to all Tuesday and Thursday class sessions.
+    </div>
+    <div class="margin-note">
+      <strong>Key Dates</strong>
+      <ul>
+        <li>Course Start: Nov 10, 2026</li>
+        <li>Thanksgiving Break: Nov 26, 2026</li>
+        <li>Winter Recess: Dec 17, 2026 – Jan 5, 2027</li>
+        <li>Spring Break: Mar 23 – Apr 6, 2027</li>
+        <li>Final Exams: May 11 &amp; May 13, 2027</li>
+      </ul>
+    </div>
+    <div class="margin-note">
+      <strong>Grade Token Submission</strong>
+      Copy and paste grade verification tokens generated at the end of each daily module into the portal or submit as instructed by Dr. Swick.
+    </div>
+  </aside>
+</div>
+
+<div id="cp-tooltip" role="tooltip"></div>
+<footer>Saint Peter the Rock Academy &bull; Department of Mathematics &bull; Algebra 2</footer>
+
+<script>
+  /* =========================================================================
+     WEEKLY LINK MANAGER — EDIT ONLY THIS SECTION EACH WEEK
+     ========================================================================= */
+
+  // 1. Your reusable Google Sites URLs (no need to edit unless a URL changes)
+  const REUSABLE_URLS = {
+    mon: 'https://sites.google.com/view/spralgebra/home/monday-work',
+    wed: 'https://sites.google.com/view/spralgebra/home/wednesday-work',
+    fri: 'https://sites.google.com/view/spralgebra/home/friday-work',
+    sat: 'https://sites.google.com/view/spralgebra/home/saturday-work-habits-excellence'
+  };
+
+  // 2. ACTIVE WEEKLY LINKS
+  //    - Delete or comment out last week's lines to remove old links.
+  //    - Add this week's assignment ID (e.g., 's7-1') to attach a reusable link.
+  //    - Use a string ('wed') to keep the default title, OR an object
+  //      { url: 'wed', title: 'New Custom Title' } to rename it for the week.
+  const ACTIVE_WEEKLY_LINKS = {
+   // 'a6-1': { url: 'wed', title: 'Chapter 4: Geometric Understanding of Vectors and Matrices.' }
+    // Next week example (just uncomment and edit):
+     'a6-1': { url: 'wed', title: 'Chapter 4: Geometric Understanding of Vectors and Matrices.' },
+   //  's7-2': { url: 'fri', title: 'Holt Algebra 2 Section 5.2 Factoring Exercises.' },
+     'a5-3': { url: 'sat', title: 'Test Review.' },
+  //   's7-4': { url: 'mon', title: 'Quadratic Factoring Practice Set.' },
+  };
+
+  // 3. PERMANENT LINKS (Google Drive PDFs or handouts that stay linked all year)
+  const PERMANENT_LINKS = {
+    'c2-tue': 'https://drive.google.com/file/d/1IwUA5i0FDTk0ip3KmCnXlPdXqTQ7Gnao/view?usp=sharing'
+  };
+
+  // Helper that applies a link from ACTIVE_WEEKLY_LINKS or PERMANENT_LINKS
+  function applyLink(id, defaultHtml) {
+    const entry = ACTIVE_WEEKLY_LINKS[id] ?? PERMANENT_LINKS[id];
+    if (!entry) return defaultHtml;
+    const rawUrl = typeof entry === 'string' ? entry : entry.url;
+    const url = REUSABLE_URLS[rawUrl] || rawUrl;
+    const label = (typeof entry === 'object' && entry.title) ? entry.title : defaultHtml;
+    return `<a href="${url}" target="_blank" rel="noopener">${label}</a>`;
+  }
+
+  /* ===================== GRADEBOOK CONFIGURATION ===================== */
+  const GRADEBOOK_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbx0xwuXZ9IAWTiyfLoIZ89qGf2f-cI0ULMQONVLiKBn4R8q6ONU39FpxDEp-tMsXGxBLA/exec';
+
+  /* ===================== 1. NAVIGATION ===================== */
+  let activeSemester = 'fall';
+  function switchView(view) {
+    ['home', 'homework', 'performance'].forEach(v => {
+      document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+      document.getElementById('nav-' + v).classList.toggle('active', v === view);
+    });
+    if (view === 'homework') renderHomework();
+    if (view === 'performance') updateLocalPerfCards();
+    if (view === 'home' && window.renderAlgChart) window.renderAlgChart();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function switchSemester(sem) {
+    activeSemester = sem;
+    document.getElementById('btn-fall').classList.toggle('active', sem === 'fall');
+    document.getElementById('btn-spring').classList.toggle('active', sem === 'spring');
+    renderClassSchedule();
+  }
+
+  /* ===================== 2. COURSE HOME DATA (TUE / THU ONLY) ===================== */
+  // Session tuple: [id, date, topicHtml, bookRef]
+  const CLASS_WEEKS = [
+    // FALL 2026
+    { sem:'fall', title:'Week 1: Nov 8 – Nov 14, 2026', tag:'Chapter 1 · Linear Foundations', sessions:[
+      ['c1-tue', 'Tue, Nov 10', 'Tables &amp; Graphs; Slopes &amp; Intercepts; Linear Equations', 'Ch. 1 · Sec. 1.1–1.3'],
+      ['c1-thu', 'Thu, Nov 12', 'Direct Variation; Scatter Plots; Linear Inequalities', 'Ch. 1 · Sec. 1.4–1.6']
+    ]},
+    { sem:'fall', title:'Week 2: Nov 15 – Nov 21, 2026', tag:'Chapter 2 · Functions & Exponents', sessions:[
+      ['c2-tue', 'Tue, Nov 17', 'Chapter 2 Formulas and Ideas', 'Ch. 2 · Overview'],
+      ['c2-thu', 'Thu, Nov 19', 'Function Operations &amp; Composition', 'Ch. 2 · Sec. 2.4']
+    ]},
+    { sem:'fall', title:'Week 3: Nov 22 – Nov 28, 2026', tag:'Chapter 2–3 · Thanksgiving Week', sessions:[
+      ['c3-tue', 'Tue, Nov 24', 'Exponentials and Radicals Consolidation', 'Ch. 2 · Review'],
+      ['c3-thu', 'Thu, Nov 26', '<span class="checkpoint-highlight">No Class — Thanksgiving Break Holiday</span>', 'Holiday']
+    ]},
+    { sem:'fall', title:'Week 4: Nov 29 – Dec 5, 2026', tag:'Chapter 3 · Linear Systems', sessions:[
+      ['c4-tue', 'Tue, Dec 1', 'Systems in Three Variables &amp; Linear Inequalities in Two Variables', 'Ch. 3 · Sec. 3.3, 3.4'],
+      ['c4-thu', 'Thu, Dec 3', 'Systems of Inequalities &amp; Linear Programming', 'Ch. 3 · Sec. 3.5, 3.6']
+    ]},
+    { sem:'fall', title:'Week 5: Dec 6 – Dec 12, 2026', tag:'Chapter 4 · Matrices & Review', sessions:[
+      ['c5-tue', 'Tue, Dec 8', 'Feast Day — Independent Test Practice (40 Minutes)', 'Ch. 1–3 Review'],
+      ['c5-thu', 'Thu, Dec 10', 'Review Discussion &amp; Introduction to Matrices', 'Ch. 4 · Intro']
+    ]},
+    { sem:'fall', title:'Week 6: Dec 13 – Dec 19, 2026', tag:'Fall Test (Midterm)', sessions:[
+      ['c6-tue', 'Tue, Dec 15', 'Semester 1 Comprehensive Review &amp; Problem Workshop', 'Ch. 1–4 Review'],
+      ['c6-thu', 'Thu, Dec 17', '<span class="exam-highlight">Fall In-Class Test (Midterm Assessment)</span>', 'Ch. 1–3 / Midterm']
+    ]},
+    // SPRING 2027
+    { sem:'spring', title:'Week 7: Jan 3 – Jan 9, 2027', tag:'Chapter 5 · Quadratics & Factoring', sessions:[
+      ['c7-tue', 'Tue, Jan 5', 'Intro to Quadratic Functions; Solving by Graphing &amp; Factoring', 'Ch. 5 · Sec. 5.1, 5.2'],
+      ['c7-thu', 'Thu, Jan 7', 'Factoring Quadratic Expressions', 'Ch. 5 · Sec. 5.3']
+    ]},
+    { sem:'spring', title:'Week 8: Jan 10 – Jan 16, 2027', tag:'Chapter 5 · Formula & Complex Numbers', sessions:[
+      ['c8-tue', 'Tue, Jan 12', 'Completing the Square &amp; The Quadratic Formula', 'Ch. 5 · Sec. 5.4, 5.5'],
+      ['c8-thu', 'Thu, Jan 14', 'Complex Numbers &amp; Quadratic Equations', 'Ch. 5 · Sec. 5.6']
+    ]},
+    { sem:'spring', title:'Week 9: Jan 17 – Jan 23, 2027', tag:'Chapter 6 · Exponents & Logarithms', sessions:[
+      ['c9-tue', 'Tue, Jan 19', 'Exponential Growth &amp; Decay; Exponential Functions', 'Ch. 6 · Sec. 6.1, 6.2'],
+      ['c9-thu', 'Thu, Jan 21', 'Logarithmic Functions', 'Ch. 6 · Sec. 6.3']
+    ]},
+    { sem:'spring', title:'Week 10: Jan 24 – Jan 30, 2027', tag:'Chapter 6 · Log Properties & Equations', sessions:[
+      ['c10-tue', 'Tue, Jan 26', 'Properties of Logarithms; Exponential &amp; Logarithmic Equations', 'Ch. 6 · Sec. 6.4, 6.5'],
+      ['c10-thu', 'Thu, Jan 28', 'The Natural Base $e$', 'Ch. 6 · Sec. 6.6']
+    ]},
+    { sem:'spring', title:'Week 11: Jan 31 – Feb 6, 2027', tag:'Chapter 7 & Spring Test #1', sessions:[
+      ['c11-tue', 'Tue, Feb 2', 'Polynomial Functions &amp; Multiplying Polynomials', 'Ch. 7 · Sec. 7.1, 7.2'],
+      ['c11-thu', 'Thu, Feb 5', '<span class="exam-highlight">Spring In-Class Test #1</span> — Quadratics, Exponents &amp; Logs', 'Ch. 5 &amp; Ch. 6']
+    ]},
+    { sem:'spring', title:'Week 12: Feb 7 – Feb 13, 2027', tag:'Chapter 7 · Division & Roots', sessions:[
+      ['c12-tue', 'Tue, Feb 9', 'Dividing Polynomials &amp; Synthetic Division', 'Ch. 7 · Sec. 7.3'],
+      ['c12-thu', 'Thu, Feb 11', 'Finding Real Roots of Polynomial Equations', 'Ch. 7 · Sec. 7.4']
+    ]},
+    { sem:'spring', title:'Week 13: Feb 14 – Feb 20, 2027', tag:'Chapter 8 · Rational Expressions', sessions:[
+      ['c13-tue', 'Tue, Feb 16', 'Variation Functions; Multiplying &amp; Dividing Rational Expressions', 'Ch. 8 · Sec. 8.1, 8.2'],
+      ['c13-thu', 'Thu, Feb 18', 'Adding &amp; Subtracting Rational Expressions', 'Ch. 8 · Sec. 8.3']
+    ]},
+    { sem:'spring', title:'Week 14: Feb 21 – Feb 27, 2027', tag:'Chapter 8 & Spring Test #2', sessions:[
+      ['c14-tue', 'Tue, Feb 23', 'Rational Functions &amp; Solving Rational Equations', 'Ch. 8 · Sec. 8.4, 8.5'],
+      ['c14-thu', 'Thu, Feb 26', '<span class="exam-highlight">Spring In-Class Test #2</span> — Polynomials &amp; Rational Functions', 'Ch. 7 &amp; Ch. 8']
+    ]},
+    { sem:'spring', title:'Week 15: Feb 28 – Mar 6, 2027', tag:'Chapter 9 · Circles & Parabolas', sessions:[
+      ['c15-tue', 'Tue, Mar 2', 'Introduction to Conic Sections &amp; Circles', 'Ch. 9 · Sec. 9.1, 9.2'],
+      ['c15-thu', 'Thu, Mar 4', 'Parabolas', 'Ch. 9 · Sec. 9.3']
+    ]},
+    { sem:'spring', title:'Week 16: Mar 7 – Mar 13, 2027', tag:'Chapter 9 · Ellipses & Hyperbolas', sessions:[
+      ['c16-tue', 'Tue, Mar 9', 'Ellipses &amp; Hyperbolas', 'Ch. 9 · Sec. 9.4, 9.5'],
+      ['c16-thu', 'Thu, Mar 11', 'Identifying Conic Sections', 'Ch. 9 · Sec. 9.6']
+    ]},
+    { sem:'spring', title:'Week 17: Mar 14 – Mar 20, 2027', tag:'Chapter 10 (Pt 1) & Spring Test #3', sessions:[
+      ['c17-tue', 'Tue, Mar 16', 'Permutations &amp; Combinations; Theoretical &amp; Experimental Probability', 'Ch. 10 · Sec. 10.1, 10.2'],
+      ['c17-thu', 'Thu, Mar 18', '<span class="exam-highlight">Spring In-Class Test #3</span> — Rational Functions &amp; Conic Sections', 'Ch. 8 &amp; Ch. 9']
+    ]},
+    { sem:'spring', title:'Week 18: Apr 4 – Apr 10, 2027', tag:'Chapter 10 (Pt 2) · Probability', sessions:[
+      ['c18-tue', 'Tue, Apr 6', 'Independent &amp; Dependent Events; Compound Events', 'Ch. 10 · Sec. 10.3, 10.4'],
+      ['c18-thu', 'Thu, Apr 8', 'Binomial Distributions', 'Ch. 10 · Sec. 10.5']
+    ]},
+    { sem:'spring', title:'Week 19: Apr 11 – Apr 17, 2027', tag:'Chapter 11 · Sequences & Series', sessions:[
+      ['c19-tue', 'Tue, Apr 13', 'Sequences &amp; Series; Arithmetic Sequences', 'Ch. 11 · Sec. 11.1, 11.2'],
+      ['c19-thu', 'Thu, Apr 15', 'Geometric Sequences &amp; Series', 'Ch. 11 · Sec. 11.3']
+    ]},
+    { sem:'spring', title:'Week 20: Apr 18 – Apr 24, 2027', tag:'Chapter 12 · Discrete Math & Statistics', sessions:[
+      ['c20-tue', 'Tue, Apr 20', 'Measures of Central Tendency; Data Gathering &amp; Surveys', 'Ch. 12 · Sec. 12.1, 12.2'],
+      ['c20-thu', 'Thu, Apr 22', 'Normal Distributions', 'Ch. 12 · Sec. 12.3']
+    ]},
+    { sem:'spring', title:'Week 21: Apr 25 – May 1, 2027', tag:'Chapter 13 · Trigonometric Functions', sessions:[
+      ['c21-tue', 'Tue, Apr 27', 'Right-Angle Trigonometry &amp; Angles of Rotation', 'Ch. 13 · Sec. 13.1, 13.2'],
+      ['c21-thu', 'Thu, Apr 29', 'Unit Circle Trigonometry', 'Ch. 13 · Sec. 13.3']
+    ]},
+    { sem:'spring', title:'Week 22: May 2 – May 8, 2027', tag:'Chapter 14 · Trig Laws & Final Review', sessions:[
+      ['c22-tue', 'Tue, May 4', 'Law of Sines &amp; Law of Cosines', 'Ch. 14 · Sec. 14.1, 14.2'],
+      ['c22-thu', 'Thu, May 6', 'Comprehensive Final Exam Review &amp; Q&amp;A Session', 'Ch. 1–14 Review']
+    ]},
+    { sem:'spring', title:'Week 23: May 9 – May 15, 2027', tag:'Final Exams & Conclusion', sessions:[
+      ['c23-tue', 'Tue, May 11', '<span class="exam-highlight">Final Exam Part 1</span> — In-Class Cumulative Assessment', 'Ch. 1–14'],
+      ['c23-thu', 'Thu, May 13', '<span class="exam-highlight">Final Exam Part 2</span> &amp; Course Conclusion (Last Day of Class)', 'Ch. 1–14']
+    ]}
+  ];
+
+  function renderClassSchedule() {
+    document.getElementById('class-schedule-container').innerHTML = CLASS_WEEKS
+      .filter(w => w.sem === activeSemester)
+      .map(w => `
+        <div class="week-block">
+          <div class="week-header"><span class="week-title">${w.title}</span><span class="chapter-tag">${w.tag}</span></div>
+          <ul class="schedule-list">
+            ${w.sessions.map(([id, date, topic, ref]) => `<li class="class-row"><span class="class-date">${date}</span><span class="class-topic">${applyLink(id, topic)}</span><span class="book-ref">${ref}</span></li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+    if (window.MathJax && window.MathJax.typesetPromise) MathJax.typesetPromise();
+  }
+
+  /* ===================== 3. D3 PACING CHART (TUFTE PALETTE) ===================== */
+  (function() {
+    const parseLocal = iso => { const [y,m,d] = iso.split('-').map(Number); return new Date(y, m-1, d, 12, 0, 0); };
+    const MS = 86400000, D_START = parseLocal('2026-11-08'), D_END = parseLocal('2027-05-15'), C_END = parseLocal('2027-05-13'), SPLIT = parseLocal('2027-01-01');
+
+    const SEGMENTS = [
+      {id:"ch1",short:"1",title:"Ch. 1: Linear Foundations (Review)",weeks:"Week 1",start:"2026-11-08",end:"2026-11-14",sem:"Fall",type:"chapter",ch:1},
+      {id:"ch2",short:"2",title:"Ch. 2: Functions & Exponents (Review)",weeks:"Week 2",start:"2026-11-15",end:"2026-11-21",sem:"Fall",type:"chapter",ch:2},
+      {id:"ch3",short:"3",title:"Ch. 3: Linear Systems (Thanksgiving Nov 26)",weeks:"Weeks 3–4",start:"2026-11-22",end:"2026-12-05",sem:"Fall",type:"chapter",ch:3},
+      {id:"ch4",short:"4",title:"Ch. 4: Matrices (Review)",weeks:"Week 5",start:"2026-12-06",end:"2026-12-12",sem:"Fall",type:"chapter",ch:4},
+      {id:"mid",short:"M",title:"Fall Midterm Review & Exam",weeks:"Week 6",start:"2026-12-13",end:"2026-12-17",sem:"Fall",type:"exam",ch:null},
+      {id:"wbrk",short:"Winter",title:"Winter Recess (No Classes)",weeks:"Recess",start:"2026-12-18",end:"2027-01-04",sem:"Break",type:"break",ch:null},
+      {id:"ch5",short:"5",title:"Ch. 5: Quadratics & Complex Numbers",weeks:"Weeks 7–8",start:"2027-01-05",end:"2027-01-16",sem:"Spring",type:"chapter",ch:5},
+      {id:"ch6",short:"6",title:"Ch. 6: Exponents & Logarithms",weeks:"Weeks 9–10",start:"2027-01-17",end:"2027-01-30",sem:"Spring",type:"chapter",ch:6},
+      {id:"ch7",short:"7",title:"Ch. 7: Polynomial Functions",weeks:"Weeks 11–12",start:"2027-01-31",end:"2027-02-13",sem:"Spring",type:"chapter",ch:7},
+      {id:"ch8",short:"8",title:"Ch. 8: Rational Functions",weeks:"Weeks 13–14",start:"2027-02-14",end:"2027-02-27",sem:"Spring",type:"chapter",ch:8},
+      {id:"ch9",short:"9",title:"Ch. 9: Conic Sections",weeks:"Weeks 15–16",start:"2027-02-28",end:"2027-03-13",sem:"Spring",type:"chapter",ch:9},
+      {id:"ch10a",short:"10a",title:"Ch. 10 (Pt 1): Permutations & Probability",weeks:"Week 17",start:"2027-03-14",end:"2027-03-20",sem:"Spring",type:"chapter",ch:10},
+      {id:"sbrk",short:"Spring",title:"Spring Break (No Classes)",weeks:"Break",start:"2027-03-21",end:"2027-04-05",sem:"Break",type:"break",ch:null},
+      {id:"ch10b",short:"10b",title:"Ch. 10 (Pt 2): Binomial Distributions",weeks:"Week 18",start:"2027-04-06",end:"2027-04-10",sem:"Spring",type:"chapter",ch:10},
+      {id:"ch11",short:"11",title:"Ch. 11: Sequences & Series",weeks:"Week 19",start:"2027-04-11",end:"2027-04-17",sem:"Spring",type:"chapter",ch:11},
+      {id:"ch12",short:"12",title:"Ch. 12: Discrete Math & Statistics",weeks:"Week 20",start:"2027-04-18",end:"2027-04-24",sem:"Spring",type:"chapter",ch:12},
+      {id:"ch13",short:"13",title:"Ch. 13: Trigonometric Functions",weeks:"Week 21",start:"2027-04-25",end:"2027-05-01",sem:"Spring",type:"chapter",ch:13},
+      {id:"ch14",short:"14",title:"Ch. 14: Trig Laws & Final Review",weeks:"Week 22",start:"2027-05-02",end:"2027-05-08",sem:"Spring",type:"chapter",ch:14},
+      {id:"fin",short:"F",title:"Final Exams (Part 1 & Part 2)",weeks:"Week 23",start:"2027-05-09",end:"2027-05-13",sem:"Spring",type:"final",ch:null}
+    ].map(s => ({...s, sD: parseLocal(s.start), eD: parseLocal(s.end)}));
+
+    const MILESTONES = [
+      {name:"Fall Test (Midterm)",short:"Midterm Exam",date:"2026-12-17",disp:"Dec 17, 2026",topics:"Chapters 1–3 Comprehensive",type:"test",color:"#990000"},
+      {name:"Spring Test #1",short:"Spring Test #1",date:"2027-02-05",disp:"Feb 5, 2027",topics:"Chapters 5 & 6",type:"test",color:"#990000"},
+      {name:"Spring Test #2",short:"Spring Test #2",date:"2027-02-26",disp:"Feb 26, 2027",topics:"Chapters 7 & 8",type:"test",color:"#990000"},
+      {name:"Spring Test #3",short:"Spring Test #3",date:"2027-03-18",disp:"Mar 18, 2027",topics:"Chapters 8 & 9",type:"test",color:"#990000"},
+      {name:"Final Exam (Parts 1 & 2)",short:"Final Exam",date:"2027-05-12",disp:"May 11–13, 2027",topics:"Cumulative 2-Part Final",type:"final",color:"#111111"}
+    ].map(m => ({...m, dObj: parseLocal(m.date)}));
+
+    const fmtS = d3.timeFormat('%b %-d'), fmtF = d3.timeFormat('%b %-d, %Y'), dDiff = (a,b) => Math.round((a-b)/MS);
+    const now = new Date(), TODAY = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
+    const tip = document.getElementById('cp-tooltip');
+    const posTip = e => {
+      const r = tip.getBoundingClientRect();
+      let l = e.clientX + 12, t = e.clientY - r.height - 12;
+      if (l + r.width > window.innerWidth - 10) l = e.clientX - r.width - 12;
+      if (l < 10) l = 10; if (t < 10) t = e.clientY + 12;
+      tip.style.left = l + 'px'; tip.style.top = t + 'px';
+    };
+    const showTip = (e, h) => { tip.innerHTML = h; tip.style.opacity = '1'; posTip(e); };
+    const hideTip = () => { tip.style.opacity = '0'; tip.style.left = '-9999px'; };
+
+    function render() {
+      let tot = 0, elap = 0, act = null; const chDone = new Set();
+      SEGMENTS.forEach(s => {
+        const dur = Math.max(1, dDiff(s.eD, s.sD) + 1), done = TODAY > s.eD, cur = TODAY >= s.sD && TODAY <= s.eD;
+        if (cur) act = s;
+        if (s.type !== 'break') { tot += dur; if (done) elap += dur; else if (cur) elap += Math.min(dur, Math.max(0.5, dDiff(TODAY, s.sD) + 0.5)); }
+        if (s.ch !== null && s.id !== 'ch10a' && done) chDone.add(s.ch);
+      });
+      const pctStr = Math.min(100, Math.max(0, Math.round((elap / tot) * 100))) + '%', chStr = chDone.size + ' / 14 Done';
+      document.getElementById('cp-kpi-pct').textContent = pctStr;
+      document.getElementById('cp-kpi-ch').textContent = chStr;
+      document.getElementById('perf-pacing').textContent = pctStr;
+      document.getElementById('perf-chapters').textContent = chStr + ' chapters';
+
+      const nextM = MILESTONES.find(m => m.dObj >= TODAY);
+      document.getElementById('cp-kpi-next').textContent = nextM
+        ? `${nextM.short} • ${fmtS(nextM.dObj)}${dDiff(nextM.dObj, TODAY) === 0 ? ' (Today)' : ' (in ' + dDiff(nextM.dObj, TODAY) + 'd)'}`
+        : 'All Complete';
+      document.getElementById('cp-status-pill').textContent = TODAY < D_START
+        ? 'Pre-Course • Starts Nov 10' : TODAY > C_END ? 'Course Complete'
+        : act ? (act.type === 'break' ? `${act.title}` : `${act.sem} • ${act.weeks} • ${act.title.split('(')[0].trim()}`) : 'In Session';
+
+      const node = document.getElementById('cp-chart-container');
+      if (!node || !node.getBoundingClientRect().width) return;
+      const W = Math.max(320, Math.floor(node.getBoundingClientRect().width)), H = 132, pL = 10, pR = 10, mY = 54, bY = 74, bH = 28;
+      const xS = d3.scaleTime().domain([D_START, D_END]).range([pL, W - pR]);
+      const svg = d3.select(node).html('').append('svg').attr('width', W).attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).style('display','block').style('overflow','visible');
+      const defs = svg.append('defs');
+      const hatch = defs.append('pattern').attr('id','tufte-hatch').attr('width',6).attr('height',6).attr('patternUnits','userSpaceOnUse').attr('patternTransform','rotate(45)');
+      hatch.append('rect').attr('width',6).attr('height',6).attr('fill','#efe8dc');
+      hatch.append('line').attr('x1',0).attr('y1',0).attr('x2',0).attr('y2',6).attr('stroke','#cbbba3').attr('stroke-width',1.5);
+
+      ['2026-11-08','2026-12-01','2027-01-01','2027-02-01','2027-03-01','2027-04-01','2027-05-01'].map(parseLocal).forEach((md, i) => {
+        const mx = xS(md);
+        svg.append('text').attr('x',mx).attr('y',13).attr('text-anchor',i===0?'start':'middle').attr('font-family','JetBrains Mono,monospace').attr('font-size','10px').attr('fill','#6e6e64').text(d3.timeFormat('%b')(md));
+        svg.append('line').attr('x1',mx).attr('x2',mx).attr('y1',18).attr('y2',bY+bH+8).attr('stroke','#ececd8').attr('stroke-dasharray','2,3');
+      });
+      const spX = xS(SPLIT);
+      svg.append('line').attr('x1',spX).attr('x2',spX).attr('y1',20).attr('y2',bY+bH+14).attr('stroke','#c9c8b4').attr('stroke-dasharray','3,3');
+      svg.append('text').attr('x',spX-6).attr('y',bY+bH+22).attr('text-anchor','end').attr('font-family','JetBrains Mono,monospace').attr('font-size','9px').attr('fill','#6e6e64').text('← FALL 2026');
+      svg.append('text').attr('x',spX+6).attr('y',bY+bH+22).attr('text-anchor','start').attr('font-family','JetBrains Mono,monospace').attr('font-size','9px').attr('fill','#6e6e64').text('SPRING 2027 →');
+
+      SEGMENTS.forEach(s => {
+        const x0 = xS(s.sD), x1 = xS(new Date(s.eD.getTime()+MS)), bx = x0+1, bw = Math.max(5, x1-x0-2);
+        const brk = s.type==='break', done = TODAY > s.eD, cur = TODAY >= s.sD && TODAY <= s.eD;
+        let fill='#e9e8d8', stroke='#c9c8b4', sw=1, tc='#55554d';
+        if (brk) { fill='url(#tufte-hatch)'; stroke='#c5b49b'; tc='#7a6548'; }
+        else if (done) { fill='#2f5d50'; stroke='#244a40'; tc='#fffff8'; }
+        else if (cur) {
+          const p = Math.round(((TODAY-s.sD)/((s.eD.getTime()+MS)-s.sD))*100);
+          const gr = defs.append('linearGradient').attr('id','g-'+s.id);
+          gr.append('stop').attr('offset',p+'%').attr('stop-color','#990000');
+          gr.append('stop').attr('offset',p+'%').attr('stop-color','#e7d0d0');
+          fill=`url(#g-${s.id})`; stroke='#990000'; sw=1.4; tc='#111';
+        }
+        const g = svg.append('g').attr('class','cp-seg');
+        g.append('rect').attr('x',bx).attr('y',bY).attr('width',bw).attr('height',bH).attr('rx',2).attr('fill',fill).attr('stroke',stroke).attr('stroke-width',sw);
+        if (bw >= 16) g.append('text').attr('x',bx+bw/2).attr('y',bY+bH/2+3.5).attr('text-anchor','middle').attr('font-family','JetBrains Mono,monospace').attr('font-size',bw<28?'8.5px':'10px').attr('font-weight',cur||done?'600':'500').attr('fill',tc).attr('pointer-events','none').text(s.short);
+        g.on('mouseenter', e => showTip(e, `<div style="font-weight:600;">${s.title}</div><div style="font-family:JetBrains Mono,monospace;font-size:0.72rem;color:#990000;margin-top:3px;">${s.sem} • ${s.weeks}</div><div style="font-family:JetBrains Mono,monospace;font-size:0.7rem;color:#6e6e64;">${fmtS(s.sD)} – ${fmtF(s.eD)}</div>`)).on('mousemove',posTip).on('mouseleave',hideTip);
+      });
+
+      MILESTONES.forEach(ms => {
+        const mx = xS(ms.dObj), past = TODAY > ms.dObj, sz = ms.type==='final'?9:8;
+        const g = svg.append('g').attr('class','cp-milestone').attr('transform',`translate(${mx},${mY})`);
+        g.append('line').attr('x1',0).attr('x2',0).attr('y1',6).attr('y2',bY-mY).attr('stroke',ms.color).attr('stroke-opacity',0.4).attr('stroke-dasharray','2,2');
+        g.append('rect').attr('x',-sz/2).attr('y',-sz/2).attr('width',sz).attr('height',sz).attr('transform','rotate(45)').attr('fill',past?ms.color:'#fffff8').attr('stroke',ms.color).attr('stroke-width',1.6);
+        g.on('mouseenter', e => showTip(e, `<div style="font-weight:600;">${ms.name}</div><div style="font-family:JetBrains Mono,monospace;font-size:0.72rem;color:${ms.color};margin-top:3px;">${ms.disp}</div><div style="margin-top:6px;padding-top:6px;border-top:1px solid #e5e5d0;">${ms.topics}</div>`)).on('mousemove',posTip).on('mouseleave',hideTip);
+      });
+
+      if (TODAY >= D_START && TODAY <= D_END) {
+        const tx = xS(TODAY), pW = 46, pX = Math.max(pL, Math.min(W-pR-pW, tx-pW/2));
+        svg.append('line').attr('x1',tx).attr('x2',tx).attr('y1',36).attr('y2',bY+bH+6).attr('stroke','#990000').attr('stroke-width',1.5);
+        svg.append('rect').attr('x',pX).attr('y',20).attr('width',pW).attr('height',15).attr('rx',2).attr('fill','#990000');
+        svg.append('text').attr('x',pX+pW/2).attr('y',30.5).attr('text-anchor','middle').attr('font-family','JetBrains Mono,monospace').attr('font-size','8.5px').attr('font-weight','600').attr('fill','#fffff8').text('TODAY');
+      }
+    }
+    window.renderAlgChart = render;
+    render();
+    new ResizeObserver(render).observe(document.getElementById('cp-chart-container'));
+  })();
+
+  /* ===================== 4. HOMEWORK VIEW + GRADEBOOK SYNC ===================== */
+  // Tuple: [id, dayLabel, defaultTitleHtml, isCheckpoint, exactSheetTitle, fallbackRegex]
+  // Note: Links are managed in ACTIVE_WEEKLY_LINKS at the top of this script.
+  const HOMEWORK_WEEKS = [
+    // FALL 2026
+    { sem:'fall', title:'Week 1: Nov 8 – Nov 16, 2026', tag:'Chapter 1 Review', items:[
+      ['a1-1','Wed, Nov 11 (HW):','Holt Algebra 2 Section 1.1 &amp; 1.2 Drills.', false, '', /1[.-]1|1[.-]2/i],
+      ['a1-2','Fri, Nov 13 (HW):','Holt Algebra 2 Section 1.3 &amp; 1.4 Practice Set.', false, '', /1[.-]3|1[.-]4/i],
+      ['a1-3','Sat, Nov 14 (HW):','Holt Algebra 2 Section 1.3 &amp; 1.4 Practice Set.', false, '', /1[.-]3.*1[.-]4|11\/14/i],
+      ['a1-4','Mon, Nov 16 (HW):','<a href="https://drive.google.com/file/d/1GtKQmLkd4r4ul1kyj-uwt3k3OiUEao4V/view?usp=sharing" target="_blank" class="checkpoint-highlight">Chapter 1 Checkpoint Assignment</a> and <a href="https://drive.google.com/file/d/1WhWNk72UhdkmP_8T2Gb8198z8xRnYNOS/view?usp=sharing" target="_blank" class="checkpoint-highlight">Chapter 1 Formulas and Ideas Summary</a>.', true, '', /chapter 1 checkpoint|11\/16/i]
+    ]},
+    { sem:'fall', title:'Week 2: Nov 17 – Nov 23, 2026', tag:'Chapter 2 Review', items:[
+      ['a2-1','Wed, Nov 18 (HW):','Holt Algebra 2 Chapter 1 Review p. 76–77.', false, '', /chapter 1 review|76|11\/18/i],
+      ['a2-2','Fri, Nov 20 (HW):','Exponents and Radicals Practice.', false, '', /exponents and radicals|11\/20/i],
+      ['a2-3','Sat, Nov 21 (HW):','Function Evaluation, Operations &amp; Composition.', false, '', /exercises 24-40|function evaluation.*operations|11\/21/i],
+      ['a2-4','Mon, Nov 23 (HW):','More... Function Evaluation, Composition &amp; Inverse Functions.', false, '', /exercises 25,\s*27|more\.\.\.\s*function|11\/23/i]
+    ]},
+    { sem:'fall', title:'Week 3: Nov 24 – Nov 30, 2026', tag:'Thanksgiving Week', items:[
+      ['a3-1','Mon, Nov 30 (HW):','Even More... Function Evaluation, Composition &amp; Inverse Functions.', false, '', /rational exponents,\s*composition|even more|11\/30/i]
+    ]},
+    { sem:'fall', title:'Week 4: Dec 1 – Dec 7, 2026', tag:'Chapter 3 · Linear Systems', items:[
+      ['a4-1','Wed, Dec 2 (HW):','Holt Chapter 2 Total Practice p. 147.', false, '', /chapter 2 test practice|147|12\/2/i],
+      ['a4-2','Fri, Dec 4 (HW):','Pair Practice Review: Chapters 1–3.', false, '', /pair practice|12\/4/i],
+      ['a4-3','Sat, Dec 5 (HW):','Chapter 1 to 3 Test Prep Guided Practice.', false, '', /guided practice|12\/5/i],
+      ['a4-4','Mon, Dec 7 (HW):','Chapter 1 to 3 Exam Practice p. 208 and 209.', false, '', /208|209|12\/7/i]
+    ]},
+    { sem:'fall', title:'Week 5: Dec 8 – Dec 14, 2026', tag:'Chapter 4 Review & Test Prep', items:[
+      ['a5-1','Wed, Dec 9 (HW):','Mock Exam (on paper — see Jupiter attachment).', false, '', /mock exam|12\/9/i],
+      ['a5-2','Fri, Dec 11 (HW):','Function Transformations.', false, '', /function transformations|12\/11/i],
+      ['a5-3','Sat, Dec 12 (HW):','Test Review.', false, '', /test review|12\/12/i],
+      ['a5-4','Mon, Dec 14 (HW):','Continue where you left off... Test Review.', false, '', /continue.*test review|12\/14/i]
+    ]},
+    { sem:'fall', title:'Week 6: Dec 15 – Dec 19, 2026', tag:'Fall Test (Midterm)', items:[
+      ['a6-1','Wed, Dec 16 (HW):','Chapter 4: Geometric Understanding of Vectors and Matrices.', false, '', /vectors and matri|12\/16/i]
+    ]},
+    // SPRING 2027
+    { sem:'spring', title:'Week 7: Jan 3 – Jan 11, 2027', tag:'Chapter 5 · Quadratics Intro', items:[
+      ['s7-1','Wed, Jan 6 (HW):','Holt Algebra 2 Section 5.1 Graphing Drills.', false, '', /5[.-]1/i],
+      ['s7-2','Fri, Jan 8 (HW):','Holt Algebra 2 Section 5.2 Factoring Exercises.', false, '', /5[.-]2/i],
+      ['s7-3','Sat, Jan 9 (HW):','Holt Algebra 2 Section 5.3 Advanced Factoring.', false, '', /5[.-]3/i],
+      ['s7-4','Mon, Jan 11 (HW):','Quadratic Factoring Practice Set.', false, '', /quadratic factoring/i]
+    ]},
+    { sem:'spring', title:'Week 8: Jan 12 – Jan 18, 2027', tag:'Chapter 5 · Formula & Complex Numbers', items:[
+      ['s8-1','Wed, Jan 13 (HW):','Holt Algebra 2 Section 5.4 Exercises.', false, '', /5[.-]4/i],
+      ['s8-2','Fri, Jan 15 (HW):','Holt Algebra 2 Section 5.5 Formula Drills.', false, '', /5[.-]5/i],
+      ['s8-3','Sat, Jan 16 (HW):','Holt Algebra 2 Section 5.6 Complex Number Set.', false, '', /5[.-]6/i],
+      ['s8-4','Mon, Jan 18 (HW):','<span class="checkpoint-highlight">Chapter 5 Checkpoint Assignment</span> &amp; Comprehensive Review.', true, '', /chapter 5 checkpoint/i]
+    ]},
+    { sem:'spring', title:'Week 9: Jan 19 – Jan 25, 2027', tag:'Chapter 6 · Exponents & Logs Intro', items:[
+      ['s9-1','Wed, Jan 20 (HW):','Holt Algebra 2 Section 6.1 Growth/Decay Set.', false, '', /6[.-]1/i],
+      ['s9-2','Fri, Jan 22 (HW):','Holt Algebra 2 Section 6.2 Practice.', false, '', /6[.-]2/i],
+      ['s9-3','Sat, Jan 23 (HW):','Holt Algebra 2 Section 6.3 Logarithm Intro.', false, '', /6[.-]3/i],
+      ['s9-4','Mon, Jan 25 (HW):','Logarithmic Expressions Drills.', false, '', /logarithmic expressions/i]
+    ]},
+    { sem:'spring', title:'Week 10: Jan 26 – Feb 1, 2027', tag:'Chapter 6 · Log Properties & Equations', items:[
+      ['s10-1','Wed, Jan 27 (HW):','Holt Algebra 2 Section 6.4 Log Properties Set.', false, '', /6[.-]4/i],
+      ['s10-2','Fri, Jan 29 (HW):','Holt Algebra 2 Section 6.5 Solving Equations.', false, '', /6[.-]5/i],
+      ['s10-3','Sat, Jan 30 (HW):','Holt Algebra 2 Section 6.6 Natural Base $e$ Set.', false, '', /6[.-]6/i],
+      ['s10-4','Mon, Feb 1 (HW):','<span class="checkpoint-highlight">Chapter 6 Checkpoint Assignment</span> &amp; Test Prep.', true, '', /chapter 6 checkpoint/i]
+    ]},
+    { sem:'spring', title:'Week 11: Feb 2 – Feb 9, 2027', tag:'Chapter 7 & Spring Test #1', items:[
+      ['s11-1','Wed, Feb 3 (HW):','Holt Algebra 2 Section 7.1 &amp; 7.2 Practice.', false, '', /7[.-]1|7[.-]2/i],
+      ['s11-2','Fri, Feb 6 (HW):','Test Error Analysis &amp; Polynomial Multiplication.', false, '', /polynomial multiplication/i],
+      ['s11-3','Sat, Feb 7 (HW):','Polynomial Operations Problem Set.', false, '', /polynomial operations/i],
+      ['s11-4','Mon, Feb 9 (HW):','Polynomial Division Preparation.', false, '', /polynomial division/i]
+    ]},
+    { sem:'spring', title:'Week 12: Feb 10 – Feb 15, 2027', tag:'Chapter 7 · Division & Roots', items:[
+      ['s12-1','Wed, Feb 10 (HW):','Holt Algebra 2 Section 7.3 Synthetic Division.', false, '', /7[.-]3/i],
+      ['s12-2','Fri, Feb 12 (HW):','Holt Algebra 2 Section 7.4 Real Roots Practice.', false, '', /7[.-]4/i],
+      ['s12-3','Sat, Feb 13 (HW):','Polynomial Equations Problem Set.', false, '', /polynomial equations/i],
+      ['s12-4','Mon, Feb 15 (HW):','<span class="checkpoint-highlight">Chapter 7 Checkpoint Assignment</span> &amp; Review Set.', true, '', /chapter 7 checkpoint/i]
+    ]},
+    { sem:'spring', title:'Week 13: Feb 16 – Feb 22, 2027', tag:'Chapter 8 · Rational Functions', items:[
+      ['s13-1','Wed, Feb 17 (HW):','Holt Algebra 2 Section 8.1 Variation Drills.', false, '', /8[.-]1/i],
+      ['s13-2','Fri, Feb 19 (HW):','Holt Algebra 2 Section 8.2 Multiplication/Division.', false, '', /8[.-]2/i],
+      ['s13-3','Sat, Feb 20 (HW):','Holt Algebra 2 Section 8.3 Common Denominators.', false, '', /8[.-]3/i],
+      ['s13-4','Mon, Feb 22 (HW):','Rational Expressions Complex Fractions.', false, '', /complex fractions/i]
+    ]},
+    { sem:'spring', title:'Week 14: Feb 23 – Mar 1, 2027', tag:'Chapter 8 & Spring Test #2', items:[
+      ['s14-1','Wed, Feb 24 (HW):','Holt Algebra 2 Section 8.4 &amp; 8.5 Practice.', false, '', /8[.-]4|8[.-]5/i],
+      ['s14-2','Fri, Feb 27 (HW):','Test Error Analysis.', false, '', /error analysis/i],
+      ['s14-3','Sat, Feb 28 (HW):','Conic Sections Introductory Reading.', false, '', /conic.*reading/i],
+      ['s14-4','Mon, Mar 1 (HW):','<span class="checkpoint-highlight">Chapter 8 Checkpoint Assignment</span> &amp; Distance/Midpoint Review.', true, '', /chapter 8 checkpoint/i]
+    ]},
+    { sem:'spring', title:'Week 15: Mar 2 – Mar 8, 2027', tag:'Chapter 9 · Circles & Parabolas', items:[
+      ['s15-1','Wed, Mar 3 (HW):','Holt Algebra 2 Section 9.1 &amp; 9.2 Circle Equations.', false, '', /9[.-]1|9[.-]2/i],
+      ['s15-2','Fri, Mar 5 (HW):','Holt Algebra 2 Section 9.3 Parabola Focus/Directrix Set.', false, '', /9[.-]3/i],
+      ['s15-3','Sat, Mar 6 (HW):','Parabola Graphing Practice.', false, '', /parabola graphing/i],
+      ['s15-4','Mon, Mar 8 (HW):','Ellipse Concept Preparation.', false, '', /ellipse concept/i]
+    ]},
+    { sem:'spring', title:'Week 16: Mar 9 – Mar 15, 2027', tag:'Chapter 9 · Ellipses & Hyperbolas', items:[
+      ['s16-1','Wed, Mar 10 (HW):','Holt Algebra 2 Section 9.4 Ellipse Equations.', false, '', /9[.-]4/i],
+      ['s16-2','Fri, Mar 12 (HW):','Holt Algebra 2 Section 9.5 Hyperbola Asymptotes Set.', false, '', /9[.-]5/i],
+      ['s16-3','Sat, Mar 13 (HW):','Holt Algebra 2 Section 9.6 Conic Identification.', false, '', /9[.-]6/i],
+      ['s16-4','Mon, Mar 15 (HW):','<span class="checkpoint-highlight">Chapter 9 Checkpoint Assignment</span> &amp; Comprehensive Review.', true, '', /chapter 9 checkpoint/i]
+    ]},
+    { sem:'spring', title:'Week 17: Mar 16 – Mar 20, 2027', tag:'Chapter 10 (Pt 1) & Spring Test #3', items:[
+      ['s17-1','Wed, Mar 17 (HW):','Holt Algebra 2 Section 10.1 Permutation/Combination Drills.', false, '', /10[.-]1/i]
+    ]},
+    { sem:'spring', title:'Week 18: Apr 6 – Apr 12, 2027', tag:'Chapter 10 (Pt 2) · Probability', items:[
+      ['s18-1','Wed, Apr 7 (HW):','Holt Algebra 2 Section 10.3 Probability Set.', false, '', /10[.-]3/i],
+      ['s18-2','Fri, Apr 9 (HW):','Holt Algebra 2 Section 10.4 Compound Probability.', false, '', /10[.-]4/i],
+      ['s18-3','Sat, Apr 10 (HW):','Holt Algebra 2 Section 10.5 Binomial Set.', false, '', /10[.-]5/i],
+      ['s18-4','Mon, Apr 12 (HW):','<span class="checkpoint-highlight">Chapter 10 Checkpoint Assignment</span> &amp; Sequences Prep.', true, '', /chapter 10 checkpoint/i]
+    ]},
+    { sem:'spring', title:'Week 19: Apr 13 – Apr 19, 2027', tag:'Chapter 11 · Sequences & Series', items:[
+      ['s19-1','Wed, Apr 14 (HW):','Holt Algebra 2 Section 11.1 &amp; 11.2 Sequence Drills.', false, '', /11[.-]1|11[.-]2/i],
+      ['s19-2','Fri, Apr 16 (HW):','Holt Algebra 2 Section 11.3 Geometric Series Set.', false, '', /11[.-]3/i],
+      ['s19-3','Sat, Apr 17 (HW):','Infinite Geometric Series Practice.', false, '', /infinite geometric/i],
+      ['s19-4','Mon, Apr 19 (HW):','<span class="checkpoint-highlight">Chapter 11 Checkpoint Assignment</span> &amp; Statistics Review.', true, '', /chapter 11 checkpoint/i]
+    ]},
+    { sem:'spring', title:'Week 20: Apr 20 – Apr 26, 2027', tag:'Chapter 12 · Statistics', items:[
+      ['s20-1','Wed, Apr 21 (HW):','Holt Algebra 2 Section 12.1 Statistics Drills.', false, '', /12[.-]1/i],
+      ['s20-2','Fri, Apr 23 (HW):','Holt Algebra 2 Section 12.2 Survey Analysis.', false, '', /12[.-]2/i],
+      ['s20-3','Sat, Apr 24 (HW):','Holt Algebra 2 Section 12.3 Standard Deviation Set.', false, '', /12[.-]3/i],
+      ['s20-4','Mon, Apr 26 (HW):','<span class="checkpoint-highlight">Chapter 12 Checkpoint Assignment</span> &amp; Trig Prep.', true, '', /chapter 12 checkpoint/i]
+    ]},
+    { sem:'spring', title:'Week 21: Apr 27 – May 3, 2027', tag:'Chapter 13 · Trigonometric Functions', items:[
+      ['s21-1','Wed, Apr 28 (HW):','Holt Algebra 2 Section 13.1 Right-Triangle Set.', false, '', /13[.-]1/i],
+      ['s21-2','Fri, Apr 30 (HW):','Holt Algebra 2 Section 13.2 Unit Circle Practice.', false, '', /13[.-]2/i],
+      ['s21-3','Sat, May 1 (HW):','Holt Algebra 2 Section 13.3 Radians &amp; Degrees Set.', false, '', /13[.-]3/i],
+      ['s21-4','Mon, May 3 (HW):','<span class="checkpoint-highlight">Chapter 13 Checkpoint Assignment</span> &amp; Triangle Laws.', true, '', /chapter 13 checkpoint/i]
+    ]},
+    { sem:'spring', title:'Week 22: May 4 – May 10, 2027', tag:'Chapter 14 · Trig Laws & Review', items:[
+      ['s22-1','Wed, May 5 (HW):','Holt Algebra 2 Section 14.1 &amp; 14.2 Law of Sines/Cosines Drills.', false, '', /14[.-]1|14[.-]2/i],
+      ['s22-2','Fri, May 7 (HW):','Practice Final Exam Part 1 Set.', false, '', /practice final.*1/i],
+      ['s22-3','Sat, May 8 (HW):','Practice Final Exam Part 2 Set.', false, '', /practice final.*2/i],
+      ['s22-4','Mon, May 10 (HW):','<span class="checkpoint-highlight">Chapter 14 Checkpoint Assignment</span> &amp; Master Formulas Review.', true, '', /chapter 14 checkpoint/i]
+    ]},
+    { sem:'spring', title:'Week 23: May 11 – May 15, 2027', tag:'Final Exams & Conclusion', items:[
+      ['s23-1','Wed, May 12 (HW):','Final Exam Reflection &amp; Course Wrap-up.', false, '', /reflection/i]
+    ]}
+  ];
+
+  const ALL_HW = HOMEWORK_WEEKS.flatMap(w => w.items);
+  const HW_KEY = 'spr_algebra2_hw_done_v1';
+  let hwFilter = 'fall';
+  let syncedStudentName = '';
+  let syncedHwMap = {};
+
+  const getHwState = () => { try { return JSON.parse(localStorage.getItem(HW_KEY) || '{}'); } catch { return {}; } };
+  const normTitle = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+
+  function syncGradebookToHomework(items) {
+    syncedHwMap = {};
+    const usedHwIds = new Set();
+    const unmatched = [];
+
+    (items || []).forEach(it => {
+      const val = String(it.value || '').trim();
+      const lbl = String(it.label || '').trim();
+      if (!val || !lbl) return;
+
+      const normLbl = normTitle(lbl);
+      const exactHw = ALL_HW.find(hw => !usedHwIds.has(hw[0]) && hw[4] && normTitle(hw[4]) === normLbl);
+      if (exactHw) {
+        syncedHwMap[exactHw[0]] = { score: val, label: lbl };
+        usedHwIds.add(exactHw[0]);
+      } else {
+        unmatched.push({ val, lbl });
+      }
+    });
+
+    unmatched.forEach(({ val, lbl }) => {
+      for (const hw of ALL_HW) {
+        const [hwId, , , , , rx] = hw;
+        if (usedHwIds.has(hwId)) continue;
+        if (rx && rx.test(lbl)) {
+          syncedHwMap[hwId] = { score: val, label: lbl };
+          usedHwIds.add(hwId);
+          break;
+        }
+      }
+    });
+  }
+
+  function isHwCompleted(id, localState) {
+    return !!syncedHwMap[id] || !!localState[id];
+  }
+
+  function filterHomework(mode) {
+    hwFilter = mode;
+    ['fall','spring','checkpoints'].forEach(m => document.getElementById('hw-btn-' + m).classList.toggle('active', m === mode));
+    renderHomework();
+  }
+
+  function toggleHwDone(id, checked) {
+    const st = getHwState(); st[id] = checked;
+    localStorage.setItem(HW_KEY, JSON.stringify(st));
+    renderHomework(); updateLocalPerfCards();
+  }
+
+  function renderHomework() {
+    const st = getHwState();
+    const totalDone = ALL_HW.filter(i => isHwCompleted(i[0], st)).length;
+    document.getElementById('hw-done-count').textContent = `${totalDone} / ${ALL_HW.length}`;
+
+    const syncEl = document.getElementById('hw-sync-status');
+    if (syncedStudentName) {
+      const syncedCount = Object.keys(syncedHwMap).length;
+      syncEl.innerHTML = `<span style="color:var(--verified-color);font-weight:600;"><i class="fa-solid fa-circle-check"></i> Synced for ${escHtml(syncedStudentName)}</span> (${syncedCount} verified from Master Gradebook)`;
+    } else {
+      syncEl.innerHTML = `Local checklist &bull; <button type="button" class="hw-sync-link" onclick="switchView('performance')">Sign in with Private ID# to sync Gradebook</button>`;
+    }
+
+    const blocks = HOMEWORK_WEEKS.map(w => ({
+      ...w, items: w.items.filter(it => hwFilter === 'checkpoints' ? !!it[3] : w.sem === hwFilter)
+    })).filter(w => w.items.length);
+
+    document.getElementById('homework-list-container').innerHTML = blocks.map(g => `
+      <div class="week-block">
+        <div class="week-header"><span class="week-title">${g.title}</span><span class="chapter-tag">${g.tag}</span></div>
+        ${g.items.map(([id, lbl, html]) => {
+          const gb = syncedHwMap[id];
+          const done = isHwCompleted(id, st);
+          const pill = gb ? `<span class="hw-score-pill" title="Verified in Master Gradebook: ${escHtml(gb.label)}">✓ ${escHtml(gb.score)}</span>` : '';
+          return `
+            <div class="hw-row ${done ? 'done' : ''}">
+              <input type="checkbox" class="hw-checkbox ${gb ? 'verified' : ''}" ${done ? 'checked' : ''} ${gb ? 'disabled title="Verified in Master Gradebook"' : ''} onchange="toggleHwDone('${id}', this.checked)" aria-label="Mark ${lbl} complete">
+              <span class="day-label">${lbl}</span>
+              <span class="day-content">${applyLink(id, html)}${pill}</span>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `).join('');
+    if (window.MathJax && window.MathJax.typesetPromise) MathJax.typesetPromise();
+  }
+
+  /* ===================== 5. PRIVATE MASTER GRADEBOOK LOOKUP ===================== */
+  function updateLocalPerfCards() {
+    const st = getHwState(), done = ALL_HW.filter(i => isHwCompleted(i[0], st)).length;
+    document.getElementById('perf-hw-pct').textContent = (ALL_HW.length ? Math.round((done / ALL_HW.length) * 100) : 0) + '%';
+    document.getElementById('perf-hw-sub').textContent = `${done} of ${ALL_HW.length} completed`;
+  }
+
+  function parsePercent(raw) {
+    if (!raw) return null;
+    const s = String(raw).trim();
+    const frac = s.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);
+    if (frac && Number(frac[2]) > 0) return Math.min(100, Math.max(0, (Number(frac[1]) / Number(frac[2])) * 100));
+    const pct = s.match(/^(\d+(?:\.\d+)?)\s*%?$/);
+    if (pct) { const n = Number(pct[1]); if (n >= 0 && n <= 105) return Math.min(100, n); }
+    return null;
+  }
+
+  function escHtml(str) {
+    return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  async function lookupStudentRecord() {
+    const input = document.getElementById('student-id-input');
+    const btn = document.getElementById('lookup-submit-btn');
+    const status = document.getElementById('lookup-status');
+    const studentId = input.value.trim();
+
+    if (!studentId) return;
+    if (!GRADEBOOK_WEB_APP_URL || GRADEBOOK_WEB_APP_URL.includes('PASTE_YOUR_APPS_SCRIPT')) {
+      status.className = 'lookup-message error';
+      status.textContent = 'Setup incomplete: paste your deployed Google Apps Script Web App URL into GRADEBOOK_WEB_APP_URL.';
+      return;
+    }
+
+    btn.disabled = true;
+    status.className = 'lookup-message';
+    status.textContent = 'Retrieving your record from the Master Gradebook...';
+
+    try {
+      const res = await fetch(GRADEBOOK_WEB_APP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ studentId })
+      });
+      const data = await res.json();
+
+      if (!data.ok) {
+        status.className = 'lookup-message error';
+        status.textContent = data.error || 'Student ID# not found.';
+        document.getElementById('student-record-section').classList.add('hidden');
+        return;
+      }
+
+      renderStudentRecord(data);
+      status.className = 'lookup-message';
+      status.textContent = 'Record loaded securely and synced to your Homework tab. Click Sign Out when finished on a shared computer.';
+      document.getElementById('lookup-clear-btn').classList.remove('hidden');
+    } catch (err) {
+      status.className = 'lookup-message error';
+      status.textContent = 'Could not reach the Master Gradebook. Verify your Web App deployment is set to "Anyone".';
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function renderStudentRecord(data) {
+    const items = data.items || [];
+    syncedStudentName = data.studentName || 'Student';
+    syncGradebookToHomework(items);
+
+    document.getElementById('student-display-name').textContent = syncedStudentName;
+    const stamp = data.updatedAt ? new Date(data.updatedAt).toLocaleString() : '';
+    document.getElementById('student-record-meta').textContent = `${data.sheetName || 'Master Gradebook'} • Synced ${stamp}`;
+
+    const nonEmpty = items.filter(it => it.value !== '');
+    const numericScores = nonEmpty.map(it => parsePercent(it.value)).filter(v => v !== null);
+
+    document.getElementById('perf-recorded-count').textContent = `${nonEmpty.length} / ${items.length}`;
+    document.getElementById('perf-overall-avg').textContent = numericScores.length
+      ? (numericScores.reduce((a, b) => a + b, 0) / numericScores.length).toFixed(1) + '%'
+      : '—';
+
+    document.getElementById('perf-gradebook-body').innerHTML = items.map(it => {
+      const pct = parsePercent(it.value);
+      const valCell = it.value
+        ? `<span class="score-val">${escHtml(it.value)}</span>`
+        : `<span class="score-empty">—</span>`;
+      const barCell = pct !== null
+        ? `<span class="spark-bar-wrap"><span class="spark-bar-fill" style="width:${pct.toFixed(1)}%"></span></span>`
+        : `<span class="score-empty">—</span>`;
+      return `<tr><td style="font-weight:500;">${escHtml(it.label)}</td><td style="text-align:right;">${valCell}</td><td>${barCell}</td></tr>`;
+    }).join('');
+
+    renderHomework();
+    updateLocalPerfCards();
+    document.getElementById('student-record-section').classList.remove('hidden');
+  }
+
+  function clearStudentRecord() {
+    syncedStudentName = '';
+    syncedHwMap = {};
+    document.getElementById('student-id-input').value = '';
+    document.getElementById('student-record-section').classList.add('hidden');
+    document.getElementById('lookup-clear-btn').classList.add('hidden');
+    document.getElementById('perf-gradebook-body').innerHTML = '';
+    const status = document.getElementById('lookup-status');
+    status.className = 'lookup-message';
+    status.textContent = 'Signed out. Enter your Private ID# above to view a record.';
+    renderHomework();
+    updateLocalPerfCards();
+  }
+
+  // Initial render
+  renderClassSchedule();
+  renderHomework();
+  updateLocalPerfCards();
+</script>
+</body>
+</html>
